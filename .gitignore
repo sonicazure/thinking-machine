@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+
+# Private research archives & personal field runs (never commit)
+Anti-AI-Structure_三方评议与盲测实验完整档案.md
+workspaces/precedent-dialectics/field-runs/*.md
