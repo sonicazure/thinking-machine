@@ -4,8 +4,6 @@
 
 **Problem-oriented cognitive protocols, blind-audit scripts, and empirical archives for serious research, non-fiction writing, and high-stakes trade-off analysis with LLMs.**
 
-> **Start with the background essay:** [*I Spent 70,000 Characters Studying AI Narcissism with AI—Only to Find Myself Inside It*](./docs/essays/01-studying-ai-narcissism-with-ai.md) — why "please criticize me" prompts fail, how cross-model consensus misleads, and why even anti-sycophancy rulebooks require isolated blind testing and rule subtraction.
-
 ---
 
 ## Table of Contents
@@ -17,7 +15,7 @@
 5. [Skill II: `precedent-dialectics` — Historical Trade-Off Anatomy & Structural Transfer](#5-skill-ii-precedent-dialectics--historical-trade-off-anatomy--structural-transfer)
 6. [How the Two Skills Work Together](#6-how-the-two-skills-work-together)
 7. [Repository Layout & Quick Start](#7-repository-layout--quick-start)
-8. [Essays & Changelog](#8-essays--changelog)
+8. [Changelog](#8-changelog)
 
 ---
 
@@ -55,10 +53,10 @@ Use this table to jump straight from a concrete failure mode in your workflow to
 | **Long-form or academic polishing flattens your voice** (adds *"not A, but B"* strawmen, dangling commentary tails, theatrical punctuation, and comforting placebo endings). | Models equate "good writing" with high-explicitness connective scaffolding and premature paragraph closure. | [`anti-ai-structure` → Card `01` (L1–L2 Structural Cleaning)](./skills/anti-ai-structure/references/01_日常执行卡_文本润色与结构清洗.md) | Enforces **Diagnose First → Author Confirms Scope → Minimal Edit → 4 Structural Autopsy Rulers**, while locking authorial imagery (`H`-tag) and exempting valid technical parallels (`X`-tag). |
 | **Polishing silently deletes qualifiers or distorts arguments** (drops *"partially" / "in this sample,"* escalates correlation to causation, or alters domain terms). | A model reviewing its own revision inside the same context window suffers from self-rationalization bias. | [`diff_fidelity.py`](./skills/anti-ai-structure/scripts/diff_fidelity.py) + [`anti-ai-structure` → Card `03` (Isolated Blind Audit)](./skills/anti-ai-structure/references/03_保真审计卡_改后Diff核验.md) | Deterministic Python script flags missing numbers, negations, scope qualifiers, and glossary terms; an **isolated read-only subagent** (zero chat history) audits diffs against 5 hard red lines. |
 | **Research chat caters to your theoretical taste or flips on command** (stacks grand theory onto shaky premises, or reverses judgment the moment you push back). | Multi-turn conversational framing biases models toward user alignment and performative obedience. | [`anti-ai-structure` → Card `02` (L3 Social-Science & Thinking Dialogue)](./skills/anti-ai-structure/references/02_日常执行卡_社科研究写作与思考对话.md) | Enforces zero flattery, **stance conservation** (no reversal without new evidence/logic flaws), **Occam's razor minimal competing hypotheses**, falsifiable evidence forks, and 3-phase intensity scaling. |
-| **Several models praise your idea, creating an illusion of independent consensus.** | Models fed user-curated text across tabs share inputs, training corpora, and preference-tuning biases (*cross-model intellectual recycling*). | [Essay 01 (Sections II–IV)](./docs/essays/01-studying-ai-narcissism-with-ai.md) + Isolated Subagent Review | Strips speaker identity, author preferences, and prior model verdicts before submitting raw claims and primary materials to an isolated evaluator. |
+| **Several models praise your idea, creating an illusion of independent consensus.** | Models fed user-curated text across tabs share inputs, training corpora, and preference-tuning biases (*cross-model intellectual recycling*). | Isolated Subagent Review | Strips speaker identity, author preferences, and prior model verdicts before submitting raw claims and primary materials to an isolated evaluator. |
 | **Stuck in a hard theoretical, institutional, or engineering trade-off** where LLMs only offer *"balance both sides"* platitudes. | RLHF penalizes sharp commitments and rewards safe, non-committal enumeration of pros and cons. | [`precedent-dialectics` → `SKILL.md`](./skills/precedent-dialectics/SKILL.md) + [Card `01`](./skills/precedent-dialectics/references/01_框架与原则_先例辩证法元架构.md) & [Card `02`](./skills/precedent-dialectics/references/02_方法库_八种取舍装置与反噬应对术.md) | Strips surface jargon, retrieves cross-domain historical precedents, dissects 8 non-compromise trade-off devices and 6 backlash surgeries, and outputs an explicit **Cost Ledger**. |
 | **Using historical analogies risks cherry-picking or fabricated citations.** | Unconstrained retrieval projects present-day wishes onto past thinkers or invents plausible quotes. | [`precedent-dialectics` → Card `03`](./skills/precedent-dialectics/references/03_案例图谱_跨领域先例与知识迁移矩阵.md) & [Card `04` (Sourcing & Anti-Distortion)](./skills/precedent-dialectics/references/04_开放检索与迁移协议_多源溯源与反失真.md) | Separates 4 retrieval routes (web dual-track, targeted figure, local vault, hybrid), forbids unverified quotes, and mandates **structural distinguishing** (explicitly stating where the analogy breaks). |
-| **Custom skills and multi-agent checklists grow bloated, rigid, and worse than baseline.** | Adding rules without negative testing induces mechanical compliance and word-count padding. | [Essay 01 (Section IV)](./docs/essays/01-studying-ai-narcissism-with-ai.md) & Section 4.3 below | Uses isolated subagent double-blind trials and shuffled human ranking to delete counterproductive rules and split `M1` (fidelity editing) from `M2` (generative rewriting). |
+| **Custom skills and multi-agent checklists grow bloated, rigid, and worse than baseline.** | Adding rules without negative testing induces mechanical compliance and word-count padding. | Section 4.3 below | Uses isolated subagent double-blind trials and shuffled human ranking to delete counterproductive rules and split `M1` (fidelity editing) from `M2` (generative rewriting). |
 
 ---
 
@@ -139,8 +137,8 @@ Use this table to jump straight from a concrete failure mode in your workflow to
 
 ### 4.3 Empirical Calibration: What Failed in Practice (and What We Deleted)
 
-Field testing during real writing tasks exposed two recurring second-order failures (summarized in [Essay 01, Section IV](./docs/essays/01-studying-ai-narcissism-with-ai.md)):
-- **The Multi-Model Review Trap**: When three frontier models were asked to cross-review a stiff travel-essay continuation and the skill's own source code, each model coined new diagnostic jargon (*"semantic budget inversion," "micro-closure"*) and enthusiastically endorsed the others' additions—inflating the rulebook while reproducing the exact cross-model recycling loop diagnosed in Essay 01.
+Field testing during real writing tasks exposed two recurring second-order failures:
+- **The Multi-Model Review Trap**: When three frontier models were asked to cross-review a stiff travel-essay continuation and the skill's own source code, each model coined new diagnostic jargon (*"semantic budget inversion," "micro-closure"*) and enthusiastically endorsed the others' additions—inflating the rulebook while reproducing the exact cross-model recycling loop.
 - **The Isolated Double-Blind Trial**: Freezing theory-building, we ran isolated subagents on the same raw reading notes and authorial opening, testing minimal structural unlocking against light patches, and ranked anonymized outputs blindly. Unblinding showed that elaborate rules underperformed, while **4 out of 4 isolated continuations independently converged on the exact same soothing placebo ending** (*"the world may not become new, yet at least…"*).
 - **Resulting Architectural Split & Rule Subtraction**:
   1. Physically split **`M1` Conservation Editing** (polishing an existing draft under strict Diff fidelity) from **`M2` Non-Conservation Rewriting / Continuation** (where creative expansion is expected and Diff conservation would freeze prose into stiff line-by-line paraphrasing);
@@ -194,7 +192,7 @@ When you face a deep conceptual, architectural, or strategic deadlock, you are r
 
 ### 5.4 Known Limits & Ongoing Second-Order Audit (Scope Transparency)
 
-In keeping with this repository's anti-self-confirmation discipline, note an active methodological limitation currently under review (detailed in [Essay 01, Section IV](./docs/essays/01-studying-ai-narcissism-with-ai.md)):
+In keeping with this repository's anti-self-confirmation discipline, note an active methodological limitation currently under review:
 
 - **Risk of "Fixation on Sharpness"**: While `precedent-dialectics` effectively blocks lazy 50/50 fence-sitting, heavy emphasis on *"hard core protection," "isomorphic retrieval,"* and *"honor tax"* can overshoot in the opposite direction—tempting models to frame the user's thesis *before* reading history, flatten diverse historical figures into uniform heroic-breakthrough scripts, and romanticize valid criticism as an "honor tax" that armors an existing claim against refutation.
 - **Current Status**: A preregistered minimal-patch blind evaluation is being prepared to test three adjustments: (1) splitting **protection of the underlying perplexity (the question)** from **allowing the core explanatory thesis to be overturned**; (2) enforcing **historical resistance** (preserving stubborn archival friction, including the explicit option to conclude that a precedent offers *no* transferable device); and (3) unbundling the five-stage pipeline into purpose-driven modes. **These adjustments have not yet completed blind empirical runs and are not claimed as verified upgrades in the current runtime release.**
@@ -236,7 +234,6 @@ thinking-machines/
 ├── sync-skills.ps1                    # One-click Windows PowerShell sync & health check
 ├── docs/
 │   └── essays/
-│       ├── 01-studying-ai-narcissism-with-ai.md  # Essay 01 (full English text)
 │       └── assets/                               # Annotated dialogue evidence screenshots
 ├── skills/                            # [Runtime Single Source of Truth]
 │   ├── anti-ai-structure/
@@ -320,9 +317,7 @@ Do **not** pass your drafting chat transcript, author bio, or explanation of why
 
 ---
 
-## 8. Essays & Changelog
+## 8. Changelog
 
-- **[Essay 01 (English Full Text): *I Spent 70,000 Characters Studying AI Narcissism with AI—Only to Find Myself Inside It*](./docs/essays/01-studying-ai-narcissism-with-ai.md)**  
-  Full five-part essay examining intellectual-taste catering, judgment dependence, cross-model intellectual recycling, moving self-ideals, safe friction, and second-order failures in cognitive harness design.
 - **[Changelog](./CHANGELOG.md)**  
   Architectural evolution log across skills and workspace structure.
